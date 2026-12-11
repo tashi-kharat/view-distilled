@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View Distilled: good ideas, explained simply</title>
+<meta name="description" content="A socio-commercial initiative that explains good products, services and ideas in a clutter-free, relatable way, without taking the fun or the thinking out of them.">
+<meta property="og:title" content="View Distilled: good ideas, explained simply">
+<meta property="og:description" content="Clutter-free, relatable explainers of good products, services and ideas.">
+<meta property="og:image" content="assets/post01-01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7F0; --paper-2:#F3ECDF; --cream:#FFF4E2; --ink:#1F2029; --ink-2:#45454F; --ink-3:#77737E;
+    --tangerine:#EF6B3A; --teal:#0F7A75; --cobalt:#3C5BD6; --mustard:#F3B23E; --mat:#0D6A65; --blush:#F7C9B6;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .label{font-family:"DM Mono",monospace;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  h1,h2,h3{font-family:Fraunces,serif;font-weight:560;font-variation-settings:"opsz" 144,"SOFT" 40;letter-spacing:-.025em;line-height:1.02}
+  h1 em,h2 em{font-style:italic;font-weight:520;color:var(--tangerine);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+  h1{font-size:clamp(46px,8vw,96px)}
+  h2{font-size:clamp(34px,5vw,58px)}
+  h3{font-size:26px;letter-spacing:-.015em}
+  p.lead{font-size:clamp(19px,2.2vw,23px);color:var(--ink-2);max-width:640px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(31,32,41,.06)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--tangerine);font-style:italic}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;font-size:15px;color:var(--ink-2)}
+  nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:999px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  @media (max-width:720px){nav ul{display:none}}
+
+  /* route line motif */
+  .route{position:relative;height:40px;margin:56px 0 0}
+  .route::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--ink)}
+  .route i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;border:5px solid var(--ink);border-radius:50%}
+
+  /* hero */
+  .hero{padding-top:72px;padding-bottom:40px}
+  .hero .label{margin-bottom:20px}
+  .hero h1{max-width:900px;margin-bottom:28px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+
+  section{padding:88px 0}
+  .sec-head{margin-bottom:44px}
+  .sec-head .label{margin-bottom:14px}
+
+  /* problem */
+  .problem{background:var(--mat);color:var(--cream);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
+  .problem .label{color:rgba(255,244,226,.75)}
+  .problem h2 em{color:var(--mustard)}
+  .problem p{color:rgba(255,244,226,.92);max-width:700px;font-size:20px}
+  .problem .quote{margin-top:34px;font-family:Fraunces,serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.2;color:var(--cream);max-width:760px;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 1}
+
+  /* cards */
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:24px;padding:30px;box-shadow:0 2px 0 rgba(31,32,41,.04),0 18px 40px -22px rgba(60,40,20,.35)}
+  .card .dot{width:46px;height:46px;border-radius:50%;margin-bottom:20px}
+  .card p{color:var(--ink-2);font-size:17px;margin-top:10px}
+
+  /* process */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
+  .steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;background:var(--ink)}
+  .steps li{position:relative;padding-top:48px}
+  .steps li::before{content:"";position:absolute;top:4px;left:0;width:28px;height:28px;background:#fff;border:6px solid var(--ink);border-radius:50%;box-sizing:border-box}
+  .steps b{display:block;font-family:"DM Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tangerine);margin-bottom:6px}
+  .steps h3{font-size:22px;margin-bottom:6px}
+  .steps p{font-size:16px;color:var(--ink-2)}
+  @media (max-width:900px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{left:11px;right:auto;width:6px;top:0;bottom:0;height:auto}.steps li{padding:0 0 0 48px}}
+
+  /* showcase */
+  .showcase{background:var(--paper-2)}
+  .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .strip img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 14px 30px -18px rgba(40,30,20,.5)}
+  @media (max-width:860px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .showcase .cap{margin-top:22px;color:var(--ink-2);font-size:16px}
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  @media (max-width:760px){.principles{grid-template-columns:1fr}}
+  .principle{border-top:6px solid var(--ink);padding-top:18px}
+  .principle p{color:var(--ink-2);margin-top:8px;font-size:17px}
+
+  /* contact */
+  .contact{background:var(--tangerine);color:var(--cream)}
+  .contact .label{color:rgba(255,244,226,.85)}
+  .contact h2 em{color:var(--ink)}
+  .contact p{font-size:20px;max-width:640px;color:rgba(255,244,226,.95);margin-top:18px}
+  .contact .btn{background:var(--ink);color:var(--cream);margin-top:30px;font-size:18px;padding:16px 26px}
+  .mail{font-family:"DM Mono",monospace;font-size:clamp(18px,2.6vw,26px);margin-top:18px;display:inline-block;text-decoration:none;border-bottom:2px solid rgba(255,244,226,.6)}
+
+  footer{padding:36px 0 48px;color:var(--ink-3);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">View <span>Distilled</span></a>
+      <ul>
+        <li><a href="#why">Why</a></li>
+        <li><a href="#what">What we do</a></li>
+        <li><a href="#how">How</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="label">A socio-commercial initiative</div>
+    <h1>Good ideas deserve to be <em>understood.</em></h1>
+    <p class="lead">View Distilled explains good products, services and ideas in a clutter-free, relatable way, without taking the fun or the thinking out of them.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Work with us</a>
+      <a class="btn alt" href="#work">See our first explainer</a>
+    </div>
+    <div class="route" aria-hidden="true"><i style="left:6%"></i><i style="left:30%"></i><i style="left:54%"></i><i style="left:78%"></i></div>
+  </div>
+
+  <section class="problem" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Why this exists</div>
+        <h2>Great products often lose at <em>storytelling.</em></h2>
+      </div>
+      <p>Many businesses build something genuinely useful, then explain it with feature lists, jargon and noise. People scroll past, not because the idea is bad, but because nobody showed them why it matters to <em>their</em> day.</p>
+      <p class="quote">We close that gap: recognition first, the idea second, and every claim backed by a source.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">What we do</div>
+        <h2>Two purposes, <em>in this order.</em></h2>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="dot" style="background:var(--teal)"></div>
+          <h3>Share what's worth knowing</h3>
+          <p>Free explainers on Instagram, as image carousels and short videos, about ideas, products and public goods that deserve a wider audience.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background:var(--tangerine)"></div>
+          <h3>Tell your story well</h3>
+          <p>For brands with something genuinely good: campaigns that make people understand the value, told the same honest way and clearly labelled as paid.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background:var(--mustard)"></div>
+          <h3>Make it feel human</h3>
+          <p>Warm paper textures, cut-paper illustration and a light touch. Thoughtful, never preachy, and never cluttered.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">How every piece is made</div>
+        <h2>A small studio with a <em>fact-checker</em> built in.</h2>
+      </div>
+      <ol class="steps">
+        <li><b>01</b><h3>Research</h3><p>Primary sources first: statistics offices, studies, official data.</p></li>
+        <li><b>02</b><h3>Story</h3><p>Start with the viewer's everyday moment, then reveal the idea.</p></li>
+        <li><b>03</b><h3>Design</h3><p>One idea per frame, original illustration, numbers as simple visuals.</p></li>
+        <li><b>04</b><h3>Check</h3><p>An independent fact-check and creative review before anything goes out.</p></li>
+        <li><b>05</b><h3>Publish</h3><p>Sources and the honest fine print in every caption.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="showcase" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Explainer Nº 01</div>
+        <h2>Why would a government pay for <em>your train ride?</em></h2>
+      </div>
+      <div class="strip">
+        <img src="assets/post01-01.jpg" alt="Cover slide: Why would a government pay for your train ride?">
+        <img src="assets/post01-03.jpg" alt="Slide: It's actually a job market, with circles of jobs within reach of each station">
+        <img src="assets/post01-04.jpg" alt="Slide: one city lane moves 2,000 people an hour by car, 5,000 by bus, 20,000 by tram">
+        <img src="assets/post01-07.jpg" alt="Slide: Germany's nationwide monthly ticket, used by 14.5 million people">
+        <img src="assets/post01-08.jpg" alt="Slide: the catch, delayed trains and track repairs">
+        <img src="assets/post01-09.jpg" alt="Slide: When people can move, economies move">
+      </div>
+      <p class="cap">A 10-slide carousel on public transport and economic growth, with Germany as the case study: what it got right, and the expensive lesson it's still learning.</p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Our principles</div>
+        <h2>Simple, not <em>simplistic.</em></h2>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>Every number has a source</h3><p>Sources are on the slide or in the caption, re-checked before posting.</p></div>
+        <div class="principle"><h3>Paid is always labelled</h3><p>Partnerships carry Instagram's paid-partnership label and a clear "Anzeige / Ad" note.</p></div>
+        <div class="principle"><h3>We only explain what we'd explain for free</h3><p>If a product isn't genuinely good, no budget changes that.</p></div>
+        <div class="principle"><h3>The catch stays in</h3><p>Every explainer includes the honest limitations, because that's what makes the rest believable.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="label">Contact</div>
+      <h2>Have a good idea that people <em>don't get yet?</em></h2>
+      <p>Brands, founders, public institutions, or just a topic you'd like explained: write to us.</p>
+      <a class="mail" href="mailto:view.distilled@gmail.com">view.distilled@gmail.com</a><br>
+      <a class="btn" href="mailto:view.distilled@gmail.com?subject=Hello%20View%20Distilled">Send an email</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 View Distilled</span>
+    <span>Good ideas, explained simply.</span>
+  </div>
+</footer>
+
+</body>
+</html>
